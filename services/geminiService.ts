@@ -2,7 +2,9 @@ import { GoogleGenAI, Type, Modality } from "@google/genai";
 import type { Recipe } from '../types';
 
 // Initialize the Google Gemini AI client with the API key from environment variables.
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY! });
+// Created on first use, so the app still renders when no API key is configured.
+let client: GoogleGenAI | undefined;
+const ai = { get models() { return (client ??= new GoogleGenAI({ apiKey: process.env.API_KEY! })).models; } };
 
 // Define the JSON schema for the recipe structure we expect from the AI model.
 const recipeSchema = {

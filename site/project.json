@@ -1,0 +1,8 @@
+{
+  "repo": "sairohitp/cookbook",
+  "branch": "main",
+  "title": "One Cookbook to Rule Them All",
+  "description": "Search any dish and get an AI-generated recipe in seconds, shown in a clean, minimal layout.",
+  "accent": "#1c64f2",
+  "app": "https://sairohitp.github.io/cookbook/"
+}
